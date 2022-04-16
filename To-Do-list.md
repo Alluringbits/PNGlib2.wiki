@@ -1,7 +1,4 @@
-test
-* 1
-* 1. s
-sda
-
-sd
-asd
+To-Do list for the library. List and memorandum of future possible updates and implementations or fixes.
+* Fix the `PNG::PNGerr` error classes so that they include the filename too, instead of just the chunk name/custom string or nothing.
+* See whether the usage of `std::unique_ptr<PNGmsgBase>` and `std::vector` of them for the messages is useful or not. The reason comes from the necessity of using a base class so that all the derived error classes can be used as well but this is possible only if the `PNGmsgBase` variable is a pointer that when allocated points to a class derived from `PNGmsgBase` instead of `PNGmsgBase` itself (thanks to the power of inheritance). Since however this might have induced to problems when the functions return the const reference/pointer to the error message in the `std::vector`, it might be better to implement `std::unique_ptr` with `std::make_unique` and the appropriate `pngraise()` function so that the elements are correctly deallocated and dealt with at the call of all the destructors.
+* Find whether `noexcept` can be implemented in functions when the `PNG::PNGTRW` global variable is set to false (and thus exceptions are disabled). Either way find whether there is a better method to implement this. I believe adding the `noexcept` function specifier might be a good improvement in efficiency when the exceptions are disabled. 
