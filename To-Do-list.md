@@ -8,3 +8,4 @@ To-Do list for the library. List and memorandum of future possible updates and i
 * Implement reading of all the ancillary chunks
 * Implement a metadata function that prints or returns a specific/all the metadata chunks useful for the reader.
 * Add security guard and error over incorrect decompressed (filtered) pixel data in iPNG e.g. if the declared sample depth or colour type in the IHDR is different than the actual pixel data (it would result in a differently sized pixel data vector).
+* Implement a safer approach than `std::memset` in the defiltering process.
